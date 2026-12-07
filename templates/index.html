@@ -3,11 +3,39 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Meu site com Flask</title>
+    <title>{{ titulo }}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
 </head>
 <body>
-    <h1>Bem-vindos ao meu site!</h1>
-    <p>Este HTML está em um arquivo separado!</p>
+    <h1>{{ titulo }}</h1>
+    <p>{{ mensagem }}</p>
     
+    <table>
+        <thead>
+            <tr>
+                <th>Tecnologia</th>
+                <th>Camada</th>
+                <th>status</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>Python + Flask</td>
+                <td>Back-end</td>
+                <td>Ativo</td>
+            </tr>
+            <tr>
+                <td>HTML5 + Jinja2</td>
+                <td>Templates</td>
+                <td>Ativo</td>
+            </tr>
+            <tr>
+                <td>CSS3</td>
+                <TD>Estilização (Static)</TD>
+                <td>Ativo</td>
+            </tr>
+        </tbody>
+    </table>
+    <footer>Feito por {{ autor }}</footer>
 </body>
 </html>
