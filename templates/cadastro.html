@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Formulário de Cadastro</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <h1>Formulário de Cadastro</h1>
+
+    {% if erro %}
+        <p style="color: red;">
+            {{ erro }}
+        </p>
+    {% endif %}
+
+    <form action="{{ url_for('cadastro') }}" method="POST">
+
+        <div class="campo">
+            <label for="nome">
+                <strong>Nome:</strong>
+            </label>
+
+            <br><br>
+
+            <input
+                type="text"
+                id="nome"
+                name="nome"
+                required
+            >
+        </div>
+
+        <div class="campo">
+            <label for="email">
+                <strong>Email:</strong>
+            </label>
+
+            <br><br>
+
+            <input
+                type="email"
+                id="email"
+                name="email"
+                required
+            >
+        </div>
+
+        <div class="campo">
+            <label for="idade">
+                <strong>Idade:</strong>
+            </label>
+
+            <br><br>
+
+            <input
+                type="number"
+                id="idade"
+                name="idade"
+                min="14"
+                max="99"
+                required
+            >
+        </div>
+
+        <div class="campo">
+            <label for="curso">
+                <strong>Curso:</strong>
+            </label>
+
+            <br><br>
+
+            <select name="curso" id="curso" required>
+
+                <option value="web">
+                    Programação Web
+                </option>
+
+                <option value="ia">
+                    Inteligência Artificial
+                </option>
+
+                <option value="design">
+                    Design
+                </option>
+
+            </select>
+        </div>
+
+        <br>
+
+        <button type="submit">
+            Cadastrar
+        </button>
+
+    </form>
+
+    <hr>
+
+    <h2>
+        Cadastros Realizados ({{ cadastros|length }})
+    </h2>
+
+    <table border="1">
+
+        <thead>
+            <tr>
+                <th>Nome</th>
+                <th>Email</th>
+                <th>Idade</th>
+                <th>Curso</th>
+            </tr>
+        </thead>
+
+        <tbody>
+
+            {% for item in cadastros %}
+
+                <tr>
+                    <td>{{ item.nome }}</td>
+                    <td>{{ item.email }}</td>
+                    <td>{{ item.idade }}</td>
+                    <td>{{ item.cursos }}</td>
+                </tr>
+
+            {% else %}
+
+                <tr>
+                    <td colspan="4">
+                        Nenhum cadastro realizado ainda.
+                    </td>
+                </tr>
+
+            {% endfor %}
+
+        </tbody>
+
+    </table>
+
+</body>
+</html>
